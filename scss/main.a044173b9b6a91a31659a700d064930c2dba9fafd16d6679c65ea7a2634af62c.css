@@ -1,0 +1,551 @@
+.good {
+  text-align: justify;
+  margin-top: 3pt;
+  margin-bottom: 3pt;
+  padding: 5pt;
+  border-left: 4px solid #00e91b;
+  background-color: rgba(0, 233, 27, 0.15); }
+
+.warn {
+  text-align: justify;
+  margin-top: 3pt;
+  margin-bottom: 3pt;
+  padding: 5pt;
+  border-left: 4px solid #d76161;
+  background-color: rgba(215, 97, 97, 0.15); }
+
+.info {
+  text-align: justify;
+  margin-top: 3pt;
+  margin-bottom: 3pt;
+  padding: 5pt;
+  border-left: 4px solid #0095ff;
+  background-color: rgba(0, 149, 255, 0.15); }
+
+.conference {
+  line-height: 1.0em;
+  margin-top: 1em;
+  padding: 10px;
+  background-color: #f2f2f2;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border-radius: 5px;
+  transition: 0.5s; }
+  .conference .content {
+    width: 84%; }
+    .conference .content .title {
+      font-weight: 600; }
+    .conference .content .subtitle {
+      font-size: 0.9em;
+      margin-top: 0.5em;
+      padding: 5px;
+      border-radius: 5px;
+      background-color: #fff;
+      transition: 0.5s; }
+      .conference .content .subtitle ol {
+        padding-top: 0;
+        margin: 3px;
+        padding-left: 2em; }
+      .conference .content .subtitle li {
+        margin-top: 2px; }
+    .conference .content .deadline {
+      margin-top: 3px; }
+      .conference .content .deadline .deadlinedate {
+        color: #f63520; }
+    .conference .content .notes {
+      margin-top: 8px; }
+      .conference .content .notes ul {
+        padding-top: 0;
+        margin: 3px;
+        padding-left: 2em; }
+      .conference .content .notes li {
+        margin-top: 2px; }
+  .conference .data {
+    text-align: right;
+    width: 24%;
+    font-style: italic; }
+    .conference .data .location {
+      color: #a91707;
+      margin-bottom: 5px; }
+    .conference .data .date {
+      font-size: 0.9em; }
+
+.conference:hover {
+  background-color: #ccc; }
+  .conference:hover .content .subtitle {
+    background-color: #f2f2f2; }
+
+.intext-citation .citation-number {
+  color: #070; }
+
+.intext-citation .citation-annotation {
+  color: #000; }
+
+.bibentry {
+  padding-left: 3.5em;
+  text-indent: -3.5em; }
+
+.bib-authors {
+  font-family: Scope One; }
+
+.navbar {
+  margin: 0 auto;
+  background-color: #fff;
+  position: sticky;
+  top: 0;
+  font-family: "Scope One";
+  overflow: hidden;
+  padding: 14px 14px 14px 14px;
+  font-weight: 600;
+  font-size: 1.0em;
+  border-bottom: 2px solid #393939;
+  z-index: 100;
+  transition: background-color 0.3s; }
+  .navbar a {
+    color: #000;
+    text-align: left;
+    text-decoration: none;
+    transition: color 0.3s; }
+  .navbar a:hover {
+    color: #f63520; }
+  .navbar .menu_btn {
+    margin-right: 10px;
+    display: none; }
+  .navbar .menu_items {
+    float: right; }
+    .navbar .menu_items a {
+      padding: 14px 14px; }
+  .navbar .search {
+    float: right; }
+    .navbar .search a {
+      padding-left: 14px; }
+
+.navbar_gold {
+  margin: 0 auto;
+  background-color: black;
+  position: sticky;
+  top: 0;
+  font-family: "Scope One";
+  overflow: hidden;
+  padding: 14px 14px 14px 14px;
+  font-weight: 600;
+  font-size: 1.0em;
+  border-bottom: 2px solid #393939;
+  z-index: 100;
+  transition: background-color 0.3s;
+  color: white; }
+  .navbar_gold a {
+    color: #000;
+    text-align: left;
+    text-decoration: none;
+    transition: color 0.3s; }
+  .navbar_gold a:hover {
+    color: #f63520; }
+  .navbar_gold .menu_btn {
+    margin-right: 10px;
+    display: none; }
+  .navbar_gold .menu_items {
+    float: right; }
+    .navbar_gold .menu_items a {
+      padding: 14px 14px; }
+  .navbar_gold .search {
+    float: right; }
+    .navbar_gold .search a {
+      padding-left: 14px; }
+  .navbar_gold a {
+    color: white; }
+
+.overlay {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  overflow-x: hidden;
+  background: #fff;
+  transition: 0.5s; }
+  .overlay .overlay-content {
+    padding-top: 28px;
+    padding-left: 30px;
+    position: relative;
+    width: 100%;
+    text-align: left;
+    margin-top: 30px; }
+  .overlay a {
+    font-family: "Scope One";
+    font-weight: 600;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 1.0em;
+    color: black;
+    display: block;
+    transition: 0.3s; }
+  .overlay a:hover, .overlay .overlay a:focus {
+    color: #f63520; }
+
+.overlay_gold {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  overflow-x: hidden;
+  background: #393939;
+  transition: 0.5s; }
+  .overlay_gold .overlay-content {
+    padding-top: 28px;
+    padding-left: 30px;
+    position: relative;
+    width: 100%;
+    text-align: left;
+    margin-top: 30px; }
+  .overlay_gold a {
+    font-family: "Scope One";
+    font-weight: 600;
+    padding: 12px;
+    text-decoration: none;
+    font-size: 1.0em;
+    color: black;
+    display: block;
+    transition: 0.3s; }
+  .overlay_gold a:hover, .overlay_gold .overlay a:focus {
+    color: #f63520; }
+
+@media screen and (max-width: 700px) {
+  .menu_items {
+    display: none; }
+  .navbar .menu_btn {
+    display: inline-flex; }
+  .navbar_gold .menu_btn {
+    display: inline-flex; } }
+
+.big-banner {
+  min-height: 111px;
+  position: relative;
+  background-color: #f2f2f2;
+  padding: 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: top;
+  text-align: center;
+  justify-content: first baseline;
+  transition: background-color 0.3s; }
+  .big-banner * {
+    padding: 0;
+    margin: 0; }
+  .big-banner .bannerlink {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1; }
+  .big-banner .banner-img {
+    padding: 8px; }
+  .big-banner .banner-text {
+    margin: 15px;
+    margin-top: 10px;
+    padding-top: 0px; }
+    .big-banner .banner-text h1 {
+      letter-spacing: 10px; }
+  .big-banner:hover {
+    cursor: pointer;
+    background-color: #d9d9d9; }
+  .big-banner .banner-button-text {
+    z-index: 2;
+    margin: 15px; }
+
+.wide-banner {
+  min-height: 110px;
+  position: relative;
+  background-color: #f2f2f2;
+  padding: 0px;
+  display: flex;
+  flex-direction: row;
+  align-items: top;
+  text-align: center;
+  justify-content: first baseline;
+  transition: background-color 0.3s;
+  text-align: left;
+  margin-top: 20px;
+  margin-bottom: 20px; }
+  .wide-banner img {
+    padding-bottom: 0px;
+    margin-bottom: 0px;
+    display: block; }
+  .wide-banner * {
+    padding: 0;
+    margin: 0; }
+  .wide-banner .bannerlink {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1; }
+  .wide-banner .banner-img {
+    padding: 0px; }
+  .wide-banner .banner-text {
+    margin: 15px;
+    margin-top: 10px;
+    padding-top: 0px; }
+    .wide-banner .banner-text h1 {
+      letter-spacing: 10px; }
+  .wide-banner:hover {
+    cursor: pointer;
+    background-color: #d9d9d9; }
+  .wide-banner .banner-button-text {
+    z-index: 2;
+    margin: 15px; }
+  .wide-banner .banner-img {
+    max-width: 20%;
+    padding-bottom: 0px; }
+
+.banner-button {
+  min-width: 150px;
+  padding: 10px;
+  min-height: 40px;
+  font-family: "Scope One";
+  font-size: 1.11em;
+  background-color: #f63520;
+  border-radius: 5px;
+  border: 0px solid black;
+  box-shadow: 0px 0px 0px black;
+  transition: box-shadow 0.2s;
+  font-weight: 600;
+  z-index: 1;
+  color: white; }
+  .banner-button a {
+    text-decoration: none;
+    color: white; }
+  .banner-button:hover {
+    box-shadow: 0px 0px 8px black;
+    cursor: pointer; }
+
+@media screen and (max-width: 700px) {
+  .wide-banner {
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 15px; }
+  .wide-banner .banner-text {
+    margin-left: 0px;
+    margin-top: 15px; } }
+
+.halfbanners {
+  display: flex;
+  flex-direction: row;
+  gap: 20px; }
+
+.half-banner {
+  min-height: 250px;
+  position: relative;
+  background-color: #f2f2f2;
+  padding: 0px;
+  display: flex;
+  flex-direction: row;
+  align-items: top;
+  text-align: center;
+  justify-content: first baseline;
+  transition: background-color 0.3s;
+  padding: 0px;
+  width: 50%;
+  justify-content: left;
+  font-weight: 500; }
+  .half-banner * {
+    padding: 0;
+    margin: 0; }
+  .half-banner .bannerlink {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1; }
+  .half-banner .banner-img {
+    padding: 10px; }
+  .half-banner .banner-text {
+    margin: 15px;
+    margin-top: 10px;
+    padding-top: 0px; }
+    .half-banner .banner-text h1 {
+      letter-spacing: 10px; }
+  .half-banner:hover {
+    cursor: pointer;
+    background-color: #d9d9d9; }
+  .half-banner .banner-button-text {
+    z-index: 2;
+    margin: 15px; }
+  .half-banner .half-banner-rhs {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%; }
+    .half-banner .half-banner-rhs .banner-text {
+      text-align: left;
+      margin-top: 15px;
+      padding: 0px;
+      margin: 0px; }
+    .half-banner .half-banner-rhs .banner-button-text {
+      z-index: 2;
+      text-align: left;
+      margin-top: 15px; }
+
+@media screen and (max-width: 990px) {
+  .half-banner {
+    flex-direction: column;
+    text-align: center; }
+  .half-banner .half-banner-rhs .banner-text {
+    text-align: center; }
+  .half-banner .half-banner-rhs .banner-button-text {
+    text-align: center; } }
+
+@media screen and (max-width: 700px) {
+  .half-banner {
+    width: 100%;
+    flex-direction: column;
+    text-align: center; }
+  .halfbanners {
+    flex-direction: column; } }
+
+.halfbanners {
+  display: flex;
+  flex-direction: row;
+  gap: 20px; }
+
+.half-banner {
+  min-height: 250px;
+  position: relative;
+  background-color: #f2f2f2;
+  padding: 0px;
+  display: flex;
+  flex-direction: row;
+  align-items: top;
+  text-align: center;
+  justify-content: first baseline;
+  transition: background-color 0.3s;
+  padding: 0px;
+  width: 50%;
+  justify-content: left;
+  font-weight: 500; }
+  .half-banner * {
+    padding: 0;
+    margin: 0; }
+  .half-banner .bannerlink {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1; }
+  .half-banner .banner-img {
+    padding: 10px; }
+  .half-banner .banner-text {
+    margin: 15px;
+    margin-top: 10px;
+    padding-top: 0px; }
+    .half-banner .banner-text h1 {
+      letter-spacing: 10px; }
+  .half-banner:hover {
+    cursor: pointer;
+    background-color: #d9d9d9; }
+  .half-banner .banner-button-text {
+    z-index: 2;
+    margin: 15px; }
+  .half-banner .half-banner-rhs {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%; }
+    .half-banner .half-banner-rhs .banner-text {
+      text-align: left;
+      margin-top: 15px;
+      padding: 0px;
+      margin: 0px; }
+    .half-banner .half-banner-rhs .banner-button-text {
+      z-index: 2;
+      text-align: left;
+      margin-top: 15px; }
+
+@media screen and (max-width: 990px) {
+  .half-banner {
+    flex-direction: column;
+    text-align: center; }
+  .half-banner .half-banner-rhs .banner-text {
+    text-align: center; }
+  .half-banner .half-banner-rhs .banner-button-text {
+    text-align: center; } }
+
+@media screen and (max-width: 700px) {
+  .half-banner {
+    width: 100%;
+    flex-direction: column;
+    text-align: center; }
+  .halfbanners {
+    flex-direction: column; } }
+
+body {
+  font-family: "Roboto";
+  padding: 0px;
+  margin: 0px;
+  transition: background-color 0.3s;
+  transition: color 0.3s;
+  background: white; }
+
+.centered-site {
+  max-width: calc(54em + 2rem);
+  margin: auto; }
+
+h1,
+h2 {
+  font-family: "Scope One"; }
+
+h1 {
+  border-bottom: 1px solid #ccc; }
+
+img {
+  max-width: 100%;
+  height: auto; }
+
+.res-header {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  font-family: "Scope One";
+  font-size: 1.5em;
+  font-weight: 600; }
+
+.res-header:after {
+  content: '';
+  flex: 1;
+  margin-left: 10px;
+  height: 2px;
+  background-color: #000; }
+
+a {
+  text-decoration: none;
+  color: #a91707;
+  transition: background-color 0.3s; }
+  a:hover {
+    color: #f63520; }
+
+article {
+  text-align: justify;
+  padding: 2rem 1rem;
+  margin: 0 auto; }
+
+div.highlight pre {
+  overflow-x: scroll; }
+
+.todolist li {
+  list-style: none; }
+
+.superstyle table td + td {
+  border-left: 2px solid black; }

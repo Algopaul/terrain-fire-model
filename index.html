@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html>
+  <head>    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preload" href="./Mona-Sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link href='https://fonts.googleapis.com/css?family=Noto+Sans+Math' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Noto+Sans+Mono' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Roboto' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Scope+One' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Cinzel' rel='stylesheet'>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="./hugo-cite.css" />
+    <title>Fast wildfire model with Terrain effects</title>
+    
+    <link rel="stylesheet" href="./scss/main.a044173b9b6a91a31659a700d064930c2dba9fafd16d6679c65ea7a2634af62c.css" integrity="sha256-oEQXO5tqkaMWWacA0GSTDC26n6/RbWZ5xl6nomNK9iw=">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+<script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            tags: 'ams',
+            macros: {
+                RR: "{\\bf R}",
+                R: "\\mathbb{R}",
+                bold: ["{\\bf #1}", 1],
+                E: "\\mathbb{E}",
+                V: "\\mathbb{V}",
+                P: "\\mathbb{P}",
+
+                calZ: "\\mathcal{Z}",
+                calY: "\\mathcal{Y}",
+                calU: "\\mathcal{U}",
+                calT: "\\mathcal{T}",
+                calN: "\\mathcal{N}",
+                dd: "\\mathrm{d}",
+
+                yobs: "y_{\\text{obs}}",
+                fhigh: "f_{\\text{hi}}",
+
+                manifold: "{\\mathcal{M}}",
+                lift: "{g}",
+                embed: "{f}",
+                featuremap: "{h}",
+                kronfeaturemap: "{h_{\\mathrm{quad}}}",
+                bftheta: "{\\boldsymbol{\\theta}}",
+                Scal: "{\\mathcal{S}}",
+                liftlin: "{g_\\mathrm{lin}}",
+                embedlin: "{f_\\mathrm{lin}}",
+                liftnonlin: "{g}",
+                embednonlin: "{f_\\mathrm{mod}}",
+                bfv: "{\\boldsymbol{v}}",
+                Vcal: "{\\mathcal{V}}",
+                bfP: "{\\boldsymbol{P}}",
+                nfull: "{n}",
+                nsnapshots: "{k}",
+                nred: "{r}",
+                nredmod: "{p}",
+                vbarconsider: "{q}",
+                nconsider: "{m}",
+                ntheta: "{n_\\theta}",
+                iterationCounter: "{i}",
+                objectiveGreedyInit: "{\\ell_0}",
+                objectiveGreedy: "{\\ell}",
+                indexBasedobjectiveGreedy: "{L}",
+                testvector: "{\\boldsymbol{\\phi}}",
+                fullstate: "{\\mathbf{s}}",
+                refstate: "{\\mathbf{s}_{\\mathrm{ref}}}",
+                redstate: "\\mathbf{s}_r",
+                recoveredstate: "{\\hat \\fullstate}",
+                snapshots: "{\\mathbf{S}}",
+                podbasis: "{\\mathbf{V}}",
+                quadmap: "{\\mathbf{\\bar V}_r}",
+                USVD: "{\\mathbf{\\Phi}}",
+                SigmaSVD: "{\\mathbf{\\Sigma}}",
+                VSVD: "{\\mathbf{\\Psi}}",
+                testbasis: "{\\Theta}",
+                testbasisComplement: "{\\bar \\Theta}",
+                reconstructionError: "{\\mathbf{E}}",
+                identity: "{\\mathbf{I}}",
+                maniXi: "{\\mathbf{\\Xi}}",
+                featureMatrix: "{\\mathbf{H}}",
+                WUSVD: "{\\mathbf{\\Phi}_{\\featureMatrix_j}}",
+                WSigmaSVD: "{\\mathbf{\\Sigma}_{\\featureMatrix_j}}",
+                WVSVD: "{\\mathbf{\\Psi}_{\\featureMatrix_j}}",
+                Vlin: "{\\mathbf{V}}",
+                Vnonlin: "{\\mathbf{W}}",
+                Vnonlinhat: "{\\mathbf{\\hat W}}",
+            }
+        }
+    };
+</script>
+
+<style>
+    .MathJax {
+        min-width: 0 !important;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-top: 0.5em;
+        padding-bottom: 0.5em;
+    }
+
+    details {
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 0.75em 1.1em;
+        margin: 1em 0;
+        background: #fafafa;
+    }
+    details[open] > summary {
+        margin-bottom: 0.75em;
+        padding-bottom: 0.5em;
+        border-bottom: 1px solid #ddd;
+    }
+    summary {
+        font-family: "Scope One";
+        font-weight: 600;
+        font-size: 1.05em;
+        cursor: pointer;
+        color: #333;
+        list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::before {
+        content: "▶ ";
+        font-size: 0.75em;
+        color: #a91707;
+        transition: transform 0.2s;
+        display: inline-block;
+    }
+    details[open] > summary::before {
+        content: "▼ ";
+    }
+    summary:hover { color: #a91707; }
+
+    dl.params {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 0.45em 1.4em;
+        margin: 0.5em 0 0 0;
+        line-height: 1.55;
+    }
+    dl.params dt {
+        font-weight: 600;
+        text-align: right;
+        white-space: nowrap;
+        padding-top: 0.1em;
+    }
+    dl.params dd {
+        margin: 0;
+    }
+
+    figure.video-fig {
+        margin: 0.8em 0;
+    }
+    figure.video-fig figcaption {
+        font-style: italic;
+        color: #555;
+        font-size: 0.9em;
+        margin-top: 0.3em;
+    }
+</style>
+
+
+
+
+
+
+
+  </head>
+  <body>
+    <div class="centered-site">
+
+<article class="container">
+  <h1>Simple wildfire model with terrain</h1>
+  <h1 id="simpler-model-for-faster-tests">Simpler model for faster tests</h1>
+<p>We need a simpler wildfire model that mimics key characteristics of large scale wildfire simulations (e.g. capture behavior for different terrain maps). This can be used in preliminary experiments both for generating train data for data-driven approaches and capturing rare events.</p>
+<h2 id="candidate-model">Candidate model</h2>
+<p>In <span class="intext-citation">[<span class="citation-number">1</span><span class="citation-annotation"></span>]</span> a simple planar fire spread model is introduced. The equations of motion for the temperature $T$ and the fuel content $S$ are given by
+$$
+\begin{align}
+\frac{dT}{dt} &amp;= \nabla(k\nabla T)-v \nabla T + A(S e^{-B/(T-T_a)} - C(T-T_a)) \\
+\frac{dS}{dt} &amp;= -C_S S \underbrace{e^{-B/(T-T_a)}}_{\text{Arrhenius-law}}, \quad T &gt; T_a
+\end{align}
+$$</p>
+<details open>
+    <summary>Parameters in detail</summary>
+    <dl class="params">
+        <dt>$T$</dt>         <dd>(Kelvin) &mdash; temperature of the fire layer</dd>
+        <dt>$S$</dt>         <dd>$\in [0,1]$ &mdash; fuel supply mass fraction (relative amount of fuel remaining)</dd>
+        <dt>$k$</dt>         <dd>thermal diffusivity</dd>
+        <dt>$A$</dt>         <dd>temperature rise per second at maximum burning rate with full initial fuel load and no cooling</dd>
+        <dt>$B$</dt>         <dd>proportionality coefficient in the modified Arrhenius law</dd>
+        <dt>$C$</dt>         <dd>scaled coefficient of heat transfer to the environment</dd>
+        <dt>$C_S$</dt>       <dd>fuel relative disappearance rate</dd>
+        <dt>$T_a$</dt>       <dd>ambient temperature</dd>
+        <dt>$v$</dt>         <dd>wind speed (given by atmospheric data or model)</dd>
+    </dl>
+</details>
+<details open>
+    <summary>Model Simulation</summary>
+    <figure class="video-fig">
+        <video width="900" height="300" controls>
+            <source src="./img/simplefiremodel/Mandel_straight.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </figure>
+</details>
+<details open>
+    <summary>Problem: No terrain effects are captured (fire moves uphill as fast as downhill which is not realistic)</summary>
+    <figure class="video-fig">
+        <video width="900" height="300" controls>
+            <source src="./img/simplefiremodel/Mandel_slope.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </figure>
+</details>
+<details open>
+    <summary>Problem: No interesting behavior even in 2D (just concentric circles)</summary>
+    <figure class="video-fig">
+        <video width="900" height="300" controls>
+            <source src="./img/simplefiremodel/mandel_slope_2d.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </figure>
+</details>
+<h2 id="idea-add-heat-convection-to-introduce-terrain-effects">Idea: Add heat convection to introduce terrain effects</h2>
+<p>Make $v$ a time-dependent variable that is affected by temperatures and changing heights within the domain. Let $h: \Omega \to \R$ be a height map of the domain $\Omega$. Then $\nabla h$ is the slope. If we then add a term $\nabla h (T-T_a)$, we get capture the effect that fire moves uphill faster because hot air rises. In a previous project, we fitted the parameters of this model to high-fidelity simulation data and it worked quite well with the added term that explains this effect.
+$$
+\begin{align}
+\frac{dT}{dt} &amp;= \nabla(k\nabla T)-v \nabla T + A(S e^{-B/(T-T_a)} - C(T-T_a)) \\
+\frac{dS}{dt} &amp;= -C_S S e^{-B/(T-T_a)}, \quad T &gt; T_a \\
+\frac{dv}{dt} &amp;= \underbrace{\alpha_1\nabla h (T-T_a)}_{\text{induced wind}} - \alpha_2 v \cdot \nabla v + \alpha_3 \nabla^2 v
+\end{align}
+$$</p>
+<details open>
+    <summary>Now the terrain affects the fire</summary>
+    <figure class="video-fig">
+        <video width="900" height="300" controls>
+            <source src="./img/simplefiremodel/new_model_slope.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </figure>
+    <figure class="video-fig">
+        <video width="900" height="300" controls>
+            <source src="./img/simplefiremodel/new_model_slope_high.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </figure>
+    <figure class="video-fig">
+        <video width="900" height="300" controls>
+            <source src="./img/simplefiremodel/new_model_slope_2d.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <figcaption>Slope &mdash; 2D view</figcaption>
+    </figure>
+    <figure class="video-fig">
+        <video width="900" height="300" controls>
+            <source src="./img/simplefiremodel/new_model_tubbs.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <figcaption>Tubbs fire terrain (a realistic terrain map in which fire and the self induced winds lead to interesting burn scars)</figcaption>
+    </figure>
+</details>
+<h2 id="triggering-rare-events">Triggering rare events</h2>
+<p>With the new model we can trigger rare events in which the fire almost never crosses the bottom of a V-shaped terrain. Only if the background wind (which we can sample from a Gaussian) exceeds a threshold, the fire reaches the upward slope and then creates a much greater burnscar than in the base-case.</p>
+
+<figure class="video-fig">
+    <video width="900" height="300" controls>
+        <source src="./img/simplefiremodel/rare_event_slope_not.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <figcaption>Baseline &mdash; no rare event triggered</figcaption>
+</figure>
+<figure class="video-fig">
+    <video width="900" height="300" controls>
+        <source src="./img/simplefiremodel/rare_event_slope.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <figcaption>Rare event triggered</figcaption>
+</figure>
+<details open>
+    <summary>Distribution results</summary>
+<figure class="video-fig">
+    <div style="display:flex; gap:1em;">
+        <figure style="margin:0; width:48%">
+            <img src="./img/simplefiremodel/rare_event_labels.png" alt="" style="width:100%">
+            <figcaption>Burn area distribution &mdash; normal scale</figcaption>
+        </figure>
+        <figure style="margin:0; width:48%">
+            <img src="./img/simplefiremodel/rare_event_labels_log.png" alt="" style="width:100%">
+            <figcaption>Burn area distribution &mdash; log scale</figcaption>
+        </figure>
+    </div>
+</figure>
+</details>
+<h2 id="extra-notes">Extra notes</h2>
+<h1 id="references">References</h1>
+
+
+
+
+
+
+<div class="bibentry">
+
+<span id=MandelBBCDKV2008wildland>$[1]$</span>
+  <span class="bib-authors">
+      <meta itemprop="givenName" content="J." />
+      J.
+      <span itemprop="familyName">Mandel,</span>
+      <meta itemprop="givenName" content="L. S." />
+      L. S.
+      <span itemprop="familyName">Bennethum,</span>
+      <meta itemprop="givenName" content="J. D." />
+      J. D.
+      <span itemprop="familyName">Beezley,</span>
+      <meta itemprop="givenName" content="J. L." />
+      J. L.
+      <span itemprop="familyName">Coen,</span>
+      <meta itemprop="givenName" content="C. C." />
+      C. C.
+      <span itemprop="familyName">Douglas,</span>
+      <meta itemprop="givenName" content="M." />
+      M.
+      <span itemprop="familyName">Kim,</span>&#32;and&#32;
+      <meta itemprop="givenName" content="A." />
+      A.
+      <span itemprop="familyName">Vodacek,</span></span>
+<a target="_blank" href=https://doi.org/10.1016/j.matcom.2008.03.015>A wildland fire model with data assimilation</a>,
+<span itemscope
+      itemtype="https://schema.org/Article"
+      data-type="article"><span itemprop="about">Mathematics and Computers in Simulation</span></span>
+2008 <BR><BR>
+</div>
+
+
+
+</article>
+
+
+    </div>
+  </body>
+</html>
